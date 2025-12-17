@@ -1,18 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
-import { Camera } from 'lucide-react-native';
+
+import { NavigationContainer } from '@react-navigation/native';
+import RootNavigator from './src/navigation/RootNavigator';
 
 const App = () => {
   return (
-    <View>
-      <Text>App</Text>
-      <Camera color="red" size={48} />
-      <Camera color="red" size={48} />
-      <Camera color="red" size={48} />
-      <Camera color="red" size={48} />
-      <Camera color="red" size={48} />
-      <Camera color="red" size={48} />
-    </View>
+    <NavigationContainer>
+    <RootNavigator />
+  </NavigationContainer>
   )
 }
 
