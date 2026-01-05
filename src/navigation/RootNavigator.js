@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
-
+import { listenToAuthChanges } from '../services/AuthService';
 import Splash from '../screens/Splash';
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
@@ -8,30 +8,27 @@ import AppNavigator from './AppNavigator';
 const Stack = createNativeStackNavigator();
 
 export default function RootNavigator() {
-  const [authState, setAuthState] = useState('UNKNOWN'); 
-  // UNKNOWN | LOGGED_OUT | LOGGED_IN
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // simulate auth check (later Firebase / storage)
-    setTimeout(() => {
-      setAuthState('LOGGED_OUT');
-    }, 1500);
+    const unsubscribe = listenToAuthChanges((user) => {
+      setUser(user);
+      setLoading(false);
+    });
+    return unsubscribe;
   }, []);
 
-  if (authState === 'UNKNOWN') {
+  if (loading) {
     return <Splash />;
   }
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {authState === 'LOGGED_IN' ? (
-        <Stack.Screen name="App">
-          {() => <AppNavigator onLogout={() => setAuthState('LOGGED_OUT')} />}
-        </Stack.Screen>
+      {user ? (
+        <Stack.Screen name="App" component={AppNavigator} />
       ) : (
-        <Stack.Screen name="Auth">
-          {() => <AuthNavigator onLogin={() => setAuthState('LOGGED_IN')} />}
-        </Stack.Screen>
+        <Stack.Screen name="Auth" component={AuthNavigator} />
       )}
     </Stack.Navigator>
   );

@@ -4,15 +4,19 @@ import Signup from '../screens/Signup';
 
 const Stack = createNativeStackNavigator();
 
-export default function AuthNavigator({ onLogin }) {
+export default function AuthNavigator() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Login">
-        {(props) => <Login {...props} onLogin={onLogin} />}
-      </Stack.Screen>
-      <Stack.Screen name="Signup">
-        {(props) => <Signup {...props} onLogin={onLogin} />}
-      </Stack.Screen>
+      <Stack.Screen 
+        name="Login" 
+        component={Login}
+        options={{ title: 'Login' }}
+      />
+      <Stack.Screen 
+        name="Signup" 
+        component={Signup}
+        options={{ title: 'Sign Up' }}
+      />
     </Stack.Navigator>
   );
 }

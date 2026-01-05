@@ -3,12 +3,14 @@ import Home from '../screens/Home';
 
 const Stack = createNativeStackNavigator();
 
-export default function AppNavigator({ onLogout }) {
+export default function AppNavigator() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Home">
-        {(props) => <Home {...props} onLogout={onLogout} />}
-      </Stack.Screen>
+      <Stack.Screen 
+        name="Home" 
+        component={Home}
+        options={{ title: 'Home' }}
+      />
     </Stack.Navigator>
   );
 }
